@@ -1,0 +1,2014 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>تخته‌یار - تخته مجازی تدریس ریاضی</title>
+  <style>
+    :root {
+      --top-grad: linear-gradient(90deg, #1e40af 0%, #2563eb 45%, #0284c7 100%);
+      --sub-grad: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      --border: #cbd5e1;
+      --accent: #2563eb;
+      --text: #0f172a;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: Tahoma, "Vazirmatn", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #ffffff;
+      color: var(--text);
+      user-select: none;
+    }
+
+    body.phone-rec-mode .top-bar,
+    body.phone-rec-mode .sub-bar,
+    body.phone-rec-mode .rec-bar {
+      display: none !important;
+    }
+    .exit-phone-rec-btn {
+      display: none;
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 55;
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    body.phone-rec-mode .exit-phone-rec-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    body.game-only .app-shell,
+    body.game-only .magnifier-lens {
+      display: none !important;
+    }
+    body.game-only #standaloneGameView {
+      display: block !important;
+    }
+    #standaloneGameView {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      border: none;
+      background: #ffffff;
+      z-index: 9999;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+    }
+
+    .top-bar {
+      background: var(--top-grad);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16);
+      z-index: 30;
+      flex-shrink: 0;
+    }
+
+    .channel-btn {
+      order: 99;
+      margin-right: auto;
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid rgba(255,255,255,0.4);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+
+    .undo-top-btn {
+      background: linear-gradient(135deg, #ffffff, #f1f5f9);
+      color: #0f172a;
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .rec-bar {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 7px 14px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 35;
+      flex-shrink: 0;
+      border-bottom: 2px solid #ef4444;
+    }
+    .rec-bar.open { display: flex; }
+    .rec-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #ef4444;
+      animation: recPulse 1s infinite;
+    }
+    .rec-dot.paused { background: #eab308; animation: none; }
+    @keyframes recPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+    .rec-ctrl-btn {
+      background: #ffffff;
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .rec-ctrl-btn.stop { background: #ef4444; color: #ffffff; }
+    .rec-ctrl-btn.dl { background: #16a34a; color: #ffffff; }
+    .rec-ctrl-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .cats-scroll {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding-bottom: 2px;
+      flex: 1;
+    }
+
+    .cat-btn {
+      background: rgba(255, 255, 255, 0.94);
+      color: #0f172a;
+      border: none;
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.12s, background 0.15s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .cat-btn.active {
+      background: #fde047;
+      color: #0f172a;
+      box-shadow: 0 0 0 2px #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .sub-bar {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 8px 12px;
+      background: var(--sub-grad);
+      border-bottom: 2px solid #bfdbfe;
+      max-height: 165px;
+      overflow-y: auto;
+      z-index: 25;
+      flex-shrink: 0;
+    }
+    .sub-bar.open { display: flex; }
+
+    .lock-toggle-btn {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #2563eb;
+      border-radius: 9px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 1px 4px rgba(37, 99, 235, 0.14);
+    }
+    .lock-toggle-btn.locked {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      color: #ffffff;
+      border-color: #991b1b;
+    }
+
+    .sub-group-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: #1d4ed8;
+      background: #dbeafe;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid #93c5fd;
+    }
+
+    .tool-chip {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--text);
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      transition: transform 0.1s, background 0.15s;
+    }
+    .tool-chip:hover { background: #f1f5f9; }
+    .tool-chip.active {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    .board-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      background: #ffffff;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    .bg-canvas-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background-position: center;
+      background-repeat: repeat;
+    }
+
+    .book-layer {
+      position: absolute;
+      z-index: 2;
+      transform-origin: top left;
+      display: none;
+    }
+    .book-layer.active { display: block; }
+    .book-layer img {
+      display: block;
+      max-width: 85vw;
+      max-height: 75vh;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      pointer-events: none;
+    }
+
+    #drawCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: auto;
+    }
+
+    .items-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .board-obj {
+      position: absolute;
+      pointer-events: auto;
+      cursor: move;
+      transform-origin: center center;
+      border: 1.5px dashed transparent;
+      border-radius: 10px;
+      padding: 4px;
+    }
+    body.items-locked .board-obj { cursor: default; }
+    .board-obj.selected {
+      border-color: #2563eb;
+      background: rgba(239, 246, 255, 0.25);
+    }
+    .board-obj .obj-del,
+    .board-obj .obj-resize {
+      display: none;
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 15;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .board-obj.selected .obj-del,
+    .board-obj.selected .obj-resize { display: flex; }
+    body.items-locked .board-obj .obj-resize { display: none !important; }
+    .board-obj .obj-del { top: -12px; left: -12px; background: #ef4444; color: #ffffff; }
+    .board-obj .obj-resize { bottom: -12px; right: -12px; background: #2563eb; color: #ffffff; cursor: nwse-resize; }
+
+    .dyn-ruler {
+      position: relative;
+      direction: ltr;
+      background: rgba(254, 240, 138, 0.92);
+      border: 2px solid #ca8a04;
+      border-radius: 6px;
+      height: 58px;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 12px 4px 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.14);
+    }
+    .ruler-ticks { position: relative; height: 100%; display: flex; align-items: flex-end; }
+    .ruler-cm-slot { position: relative; width: 26px; height: 100%; flex-shrink: 0; }
+    .ruler-cm-slot::before {
+      content: ""; position: absolute; left: 0; bottom: 18px;
+      width: 1.5px; height: 18px; background: #713f12;
+    }
+    .ruler-cm-slot.half::after {
+      content: ""; position: absolute; left: 13px; bottom: 18px;
+      width: 1px; height: 10px; background: #a16207;
+    }
+    .ruler-num {
+      position: absolute; left: 0; bottom: 0; transform: translateX(-50%);
+      font-size: 11px; font-weight: 800; color: #422006;
+    }
+    .ruler-drag-handle {
+      position: absolute; right: -14px; top: 50%; transform: translateY(-50%);
+      width: 26px; height: 36px; border-radius: 6px; background: #d97706;
+      color: #ffffff; border: 2px solid #ffffff; display: flex; align-items: center;
+      justify-content: center; font-size: 13px; font-weight: bold; cursor: ew-resize;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.22); touch-action: none;
+    }
+
+    .edu-clock-card {
+      width: 196px;
+      background: linear-gradient(180deg, #ffffff, #eff6ff);
+      border: 2px solid #1d4ed8;
+      border-radius: 16px;
+      padding: 8px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.16);
+    }
+    .edu-clock-face {
+      position: relative; width: 172px; height: 172px; margin: 0 auto;
+      border-radius: 50%; background: radial-gradient(circle, #ffffff 66%, #dbeafe 100%);
+      border: 4px solid #1e293b; touch-action: none;
+    }
+    .clock-num {
+      position: absolute; width: 24px; height: 24px; line-height: 24px;
+      text-align: center; font-size: 12.5px; font-weight: 800; color: #0f172a;
+      transform: translate(-50%, -50%); pointer-events: none;
+    }
+    .clock-hand {
+      position: absolute; left: 50%; bottom: 50%; transform-origin: 50% 100%;
+      border-radius: 999px; cursor: grab; touch-action: none;
+    }
+    .clock-hand.hour-hand { width: 7px; height: 46px; margin-left: -3.5px; background: #dc2626; z-index: 4; }
+    .clock-hand.minute-hand { width: 4.5px; height: 64px; margin-left: -2.25px; background: #0f172a; z-index: 5; }
+    .clock-center-pin {
+      position: absolute; left: 50%; top: 50%; width: 12px; height: 12px;
+      margin-left: -6px; margin-top: -6px; border-radius: 50%;
+      background: #1d4ed8; border: 2px solid #ffffff; z-index: 6; pointer-events: none;
+    }
+    .clock-digital-readout {
+      margin-top: 6px; font-size: 12px; font-weight: 800;
+      color: #1e3a8a; background: #dbeafe; border-radius: 8px; padding: 3px 6px;
+    }
+
+    .spotlight {
+      position: absolute; inset: 0; z-index: 6; pointer-events: none; display: none;
+      background: radial-gradient(circle 135px at var(--sx, 50%) var(--sy, 50%), transparent 0%, rgba(15,23,42,0.78) 100%);
+    }
+    .curtain-top, .curtain-bottom {
+      position: absolute; left: 0; right: 0; background: rgba(15, 23, 42, 0.86); z-index: 7; display: none;
+    }
+    .curtain-top { top: 0; height: 30%; }
+    .curtain-bottom { bottom: 0; height: 30%; }
+
+    .laser-dot {
+      position: absolute; width: 14px; height: 14px; border-radius: 50%;
+      background: #ef4444; box-shadow: 0 0 14px 4px rgba(239,68,68,0.85);
+      pointer-events: none; z-index: 12; display: none; transform: translate(-50%, -50%);
+    }
+    .pointer-guide {
+      position: absolute; font-size: 34px; line-height: 1; pointer-events: none;
+      z-index: 12; display: none; transform: translate(-15%, -50%);
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.28));
+    }
+
+    .magnifier-lens {
+      position: fixed; width: 160px; height: 160px; border-radius: 50%;
+      border: 3px solid #2563eb; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.28);
+      overflow: hidden; pointer-events: none; z-index: 45; display: none;
+      background: #ffffff; transform: translate(-50%, -50%);
+    }
+
+    .timer-pill {
+      position: absolute; top: 10px; right: 10px; z-index: 15;
+      background: #0f172a; color: #ffffff; padding: 6px 12px;
+      border-radius: 999px; font-size: 13px; font-weight: 700; display: none;
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      display: none; align-items: center; justify-content: center; z-index: 60; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #ffffff; border-radius: 16px; width: 100%; max-width: 600px;
+      max-height: 92vh; overflow-y: auto; padding: 18px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .rec-hint-text {
+      margin: 0; font-size: 12.5px; line-height: 1.75; color: #1e293b;
+    }
+    .rec-select {
+      width: 100%; padding: 8px 10px; border: 1.5px solid #cbd5e1;
+      border-radius: 10px; background: #ffffff; font-size: 13px; font-weight: 700;
+    }
+    .rec-status-note {
+      font-size: 12px; color: #475569; text-align: center;
+    }
+    .rec-error-box {
+      display: none; background: #fef2f2; border: 1px solid #fecaca;
+      color: #991b1b; border-radius: 12px; padding: 10px 12px;
+      font-size: 12px; line-height: 1.75;
+    }
+    .rec-error-box.open { display: block; }
+    .rec-section-title {
+      margin: 4px 0 0 0; font-size: 13px; font-weight: 800; color: #0f172a;
+    }
+    .rec-modes-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
+    .rec-mode-btn {
+      border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 12px 8px;
+      font-size: 12.5px; font-weight: 800; cursor: pointer; text-align: center;
+      transition: transform 0.1s;
+    }
+    .rec-mode-btn:hover { transform: translateY(-1px); }
+    .rec-mode-btn.av { background: #fffbeb; color: #0f172a; border-color: #fde68a; }
+    .rec-mode-btn.v-only { background: #eff6ff; color: #0f172a; border-color: #bfdbfe; }
+    .rec-mode-btn.a-only { background: #fdf2f8; color: #0f172a; border-color: #fbcfe8; }
+
+    .rec-test-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+    }
+    .rec-test-btn {
+      border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 11px 8px;
+      font-size: 12.5px; font-weight: 800; cursor: pointer; text-align: center;
+    }
+    .rec-test-btn.t-audio { background: #fffbeb; color: #0f172a; border-color: #fde68a; }
+    .rec-test-btn.t-video { background: #eff6ff; color: #0f172a; border-color: #bfdbfe; }
+
+    .phone-tip-box {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 10px 12px; font-size: 12px; line-height: 1.75; color: #1e293b;
+    }
+    .phone-actions-row {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end;
+    }
+    .phone-mode-btn {
+      background: #f5ebe0; color: #0f172a; border: 1px solid #e6d5c3;
+      border-radius: 10px; padding: 8px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .preview-box {
+      display: flex; flex-direction: column; gap: 8px;
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px;
+    }
+    .preview-box video { width: 100%; max-height: 260px; border-radius: 8px; background: #0f172a; }
+
+    @media (max-width: 520px) {
+      .rec-modes-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <iframe id="standaloneGameView"></iframe>
+  <div class="magnifier-lens" id="magnifierLens"><canvas id="magCanvas" width="160" height="160"></canvas></div>
+  <button class="exit-phone-rec-btn" onclick="exitPhoneRecordingMode()">↩️ بازگشت به ضبط داخلی</button>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <button class="undo-top-btn" onclick="undoBoard()" title="برگشت">↩️ برگشت</button>
+      <div class="cats-scroll" id="catsScroll">
+        <button class="cat-btn active" data-cat="draw" onclick="openCategory('draw', this)">✏️ رسم و نوشتن</button>
+        <button class="cat-btn" data-cat="geo2d" onclick="openCategory('geo2d', this)">📐 اشکال هندسی</button>
+        <button class="cat-btn" data-cat="geo3d" onclick="openCategory('geo3d', this)">🧊 سه‌بعدی و گسترده</button>
+        <button class="cat-btn" data-cat="frac" onclick="openCategory('frac', this)">🍕 کسرها و تقارن</button>
+        <button class="cat-btn" data-cat="arrows" onclick="openCategory('arrows', this)">➡️ فلش‌ها</button>
+        <button class="cat-btn" data-cat="axes" onclick="openCategory('axes', this)">📏 محورها</button>
+        <button class="cat-btn" data-cat="g12" onclick="openCategory('g12', this)">🧸 پایه اول و دوم</button>
+        <button class="cat-btn" data-cat="tools" onclick="openCategory('tools', this)">🧮 ابزار و فرمول</button>
+        <button class="cat-btn" data-cat="stickers" onclick="openCategory('stickers', this)">✨ استیکر و گیف</button>
+        <button class="cat-btn" data-cat="focus" onclick="openCategory('focus', this)">⏱️ تمرکز و زمان</button>
+        <button class="cat-btn" data-cat="bg" onclick="openCategory('bg', this)">🎨 پس‌زمینه</button>
+        <button class="cat-btn" data-cat="book" onclick="openCategory('book', this)">📚 کتاب و PDF</button>
+        <button class="cat-btn" onclick="openHtmlModal()">📦 قراردادن فایل HTML</button>
+        <button class="cat-btn" onclick="openRecordModal()">🎥 ضبط تدریس</button>
+      </div>
+      <a class="channel-btn" href="https://eitaa.com/joinchat/1547895660C491abe8b7e" target="_blank" rel="noopener noreferrer">ورود به کانال</a>
+    </header>
+
+    <div class="rec-bar" id="recBar">
+      <span class="rec-dot" id="recDot"></span>
+      <span id="recStatusText">آماده...</span>
+      <span id="recTimerText" style="direction:ltr;">00:00</span>
+      <button class="rec-ctrl-btn" id="recPauseBtn" onclick="togglePauseRecording()" disabled>⏸ مکث</button>
+      <button class="rec-ctrl-btn stop" id="recStopBtn" onclick="stopRecordingTop()" disabled>⏹ توقف</button>
+      <a class="rec-ctrl-btn dl" id="recDownloadLink" style="display:none;" download="takhteyar-lesson.mp4">⬇️ بارگیری</a>
+      <button class="rec-ctrl-btn" onclick="closeRecBar()">✕ بستن</button>
+    </div>
+
+    <div class="sub-bar open" id="subBar"></div>
+
+    <main class="board-stage" id="boardStage">
+      <div class="bg-canvas-layer" id="bgLayer"></div>
+      <div class="book-layer" id="bookLayer"><img id="bookImg" alt="صفحه کتاب" /></div>
+      <canvas id="drawCanvas"></canvas>
+      <div class="items-layer" id="itemsLayer"></div>
+      <div class="spotlight" id="spotlight"></div>
+      <div class="curtain-top" id="curtainTop"></div>
+      <div class="curtain-bottom" id="curtainBottom"></div>
+      <div class="laser-dot" id="laserDot"></div>
+      <div class="pointer-guide" id="pointerGuide">👆</div>
+      <div class="timer-pill" id="timerPill">00:00</div>
+    </main>
+  </div>
+
+  <!-- پنجره ضبط تدریس -->
+  <div class="modal-backdrop" id="recModal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:15px;">ضبط تدریس</strong>
+        <button class="tool-chip" onclick="closeModal('recModal')">✕</button>
+      </div>
+
+      <p class="rec-hint-text">
+        ابتدا فرمت و کیفیت را انتخاب کنید. اگر MP4 مستقیم پشتیبانی نشود، حالت خودکار WebM را انتخاب می‌کند؛ تبدیل اجباری نیست.
+      </p>
+
+      <select class="rec-select" id="recFormatSelect" onchange="updateRecFormatHint()">
+        <option value="mp4_direct">فقط MP4 مستقیم</option>
+        <option value="auto_mp4_webm">خودکار (MP4 یا WebM)</option>
+      </select>
+
+      <select class="rec-select" id="recQualitySelect" onchange="updateRecFormatHint()">
+        <option value="high">واضح -- پیشنهادی برای تدریس</option>
+        <option value="medium">متوسط -- حجم کمتر</option>
+      </select>
+
+      <div class="rec-status-note" id="recFormatHint">
+        تخته + صدا: MP4 مستقیم | فقط تصویر: MP4 مستقیم؛ نتیجه بر اساس گزارش مرورگر است، با آزمون کوتاه بررسی کنید.
+      </div>
+
+      <div class="rec-error-box" id="recMicErrorBox"></div>
+
+      <p class="rec-section-title">شروع ضبط اصلی -- تا زمانی که خودتان توقف بزنید</p>
+      <div class="rec-modes-grid">
+        <button type="button" class="rec-mode-btn av" onclick="startRecordingSession('av', false)">تخته + صدای معلم</button>
+        <button type="button" class="rec-mode-btn v-only" onclick="startRecordingSession('video', false)">فقط تصویر تخته</button>
+        <button type="button" class="rec-mode-btn a-only" onclick="startRecordingSession('audio', false)">فقط صدای معلم</button>
+      </div>
+
+      <p class="rec-section-title">آزمون جداگانه -- توقف خودکار پس از یک دقیقه</p>
+      <div class="rec-test-grid">
+        <button type="button" class="rec-test-btn t-audio" onclick="startRecordingSession('audio', true)">آزمون با صدا</button>
+        <button type="button" class="rec-test-btn t-video" onclick="startRecordingSession('video', true)">آزمون تصویر</button>
+      </div>
+
+      <div class="phone-tip-box">
+        اگر فایل محلی یا پیش‌نمایش پیام‌رسان اجازه میکروفون نمی‌دهد، ضبط صفحه گوشی را به جای ضبط داخلی تخته استفاده کنید.
+      </div>
+
+      <div class="phone-tip-box">
+        <strong>اندروید / سامسونگ:</strong> تنظیمات سریع را پایین بکشید ← ضبط صفحه ← صدای رسانه و میکروفون ← شروع ضبط. پس از پایان، فیلم در گالری ذخیره می‌شود. در برخی گوشی‌ها گزینه میکروفون در تنظیمات ضبط صفحه است.
+      </div>
+
+      <div class="phone-tip-box">
+        <strong>آیفون:</strong> مرکز کنترل ← نگه داشتن دکمه ضبط صفحه ← روشن کردن میکروفون ← شروع ضبط.
+      </div>
+
+      <div class="phone-tip-box">
+        <strong>برای ضبط داخلی</strong> بهتر است تخته در مرورگر اصلی، روی آدرس HTTPS و با مجوز میکروفون باز شود. هیچ فایل HTML نمی‌تواند محدودیت مجوز گوشی را دور بزند.
+      </div>
+
+      <div class="phone-actions-row">
+        <button type="button" class="phone-mode-btn" onclick="enterPhoneRecordingMode()">نمای تمام‌صفحه برای ضبط گوشی</button>
+        <button type="button" class="phone-mode-btn" onclick="exitPhoneRecordingMode()">بازگشت به ضبط داخلی</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- پنجره پیش‌نمایش و بارگیری ویدیوی ضبط‌شده -->
+  <div class="modal-backdrop" id="recPreviewModal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>پیش‌نمایش و بارگیری ضبط</strong>
+        <button class="tool-chip" onclick="closeModal('recPreviewModal')">✕</button>
+      </div>
+      <div class="preview-box">
+        <video id="recordedVideoPlayer" controls playsinline></video>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <a id="modalDownloadBtn" class="rec-ctrl-btn dl" href="#" download="takhteyar-lesson.mp4">⬇️ بارگیری فایل</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- پنجره قراردادن فایل بازی -->
+  <div class="modal-backdrop" id="htmlModal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>قراردادن فایل بازی (تمام‌صفحه و بدون آیکون‌های تخته)</strong>
+        <button class="tool-chip" onclick="closeModal('htmlModal')">✕</button>
+      </div>
+      <input type="file" id="gameFileInput" accept=".html,.htm" />
+      <label style="font-size:12px;color:#334155;">لینک کوتاه بازی:</label>
+      <div style="display:flex;gap:8px;">
+        <input type="text" id="shortGameLink" readonly placeholder="پس از انتخاب فایل لینک ساخته می‌شود..." style="flex:1;padding:7px;border:1px solid #cbd5e1;border-radius:8px;direction:ltr;font-size:12px;" />
+        <button class="tool-chip active" onclick="copyGameLink()">کپی لینک</button>
+        <button class="tool-chip" onclick="launchGameFullscreen()">اجرای بازی</button>
+      </div>
+      <p style="font-size:11.5px;color:#64748b;margin:0;line-height:1.6;">
+        برای اینکه لینک در پیام‌رسان خطای ۴۰۴ ندهد، مسیر <code>/play</code> را روی هاست به فایل بازی وصل کنید یا از دکمه «اجرای بازی» برای اجرای مستقیم استفاده کنید.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const stage = document.getElementById("boardStage");
+    const canvas = document.getElementById("drawCanvas");
+    const ctx = canvas.getContext("2d");
+    const bgLayer = document.getElementById("bgLayer");
+    const itemsLayer = document.getElementById("itemsLayer");
+    const subBar = document.getElementById("subBar");
+    const magLens = document.getElementById("magnifierLens");
+    const magCanvas = document.getElementById("magCanvas");
+    const magCtx = magCanvas.getContext("2d");
+    const pointerGuide = document.getElementById("pointerGuide");
+
+    let activeTool = "pen";
+    let penColor = "#0f172a";
+    let penSize = 3.5;
+    let isDrawing = false;
+    let startPt = { x: 0, y: 0 };
+    let smartPoints = [];
+    let canvasSnapshot = null;
+    let itemsLocked = false;
+
+    let pages = [null];
+    let currentPage = 0;
+    let undoStack = [];
+    let redoStack = [];
+    const MAX_UNDO = 30;
+
+    function resizeStage() {
+      const prev = canvas.toDataURL();
+      canvas.width = stage.clientWidth;
+      canvas.height = stage.clientHeight;
+      const img = new Image();
+      img.onload = () => ctx.drawImage(img, 0, 0);
+      img.src = prev;
+    }
+    window.addEventListener("resize", resizeStage);
+    resizeStage();
+
+    function pushUndo() {
+      if (undoStack.length >= MAX_UNDO) undoStack.shift();
+      undoStack.push(canvas.toDataURL());
+      redoStack = [];
+    }
+    pushUndo();
+
+    function undoBoard() {
+      if (undoStack.length <= 1) return;
+      redoStack.push(undoStack.pop());
+      const img = new Image();
+      img.onload = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+      };
+      img.src = undoStack[undoStack.length - 1];
+    }
+
+    function redoBoard() {
+      if (!redoStack.length) return;
+      const next = redoStack.pop();
+      undoStack.push(next);
+      const img = new Image();
+      img.onload = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+      };
+      img.src = next;
+    }
+
+    function toggleItemsLock() {
+      itemsLocked = !itemsLocked;
+      document.body.classList.toggle("items-locked", itemsLocked);
+      const btn = document.getElementById("lockToggleBtn");
+      if (btn) {
+        btn.classList.toggle("locked", itemsLocked);
+        btn.textContent = itemsLocked ? "🔒 ابزارها قفل است (باز کردن)" : "🔓 قفل کردن ابزارها";
+      }
+    }
+
+    function clearSelection() {
+      document.querySelectorAll(".board-obj.selected").forEach(el => el.classList.remove("selected"));
+    }
+
+    function getStageCoords(e) {
+      const rect = stage.getBoundingClientRect();
+      const t = e.touches && e.touches[0] ? e.touches[0] : e;
+      return { x: t.clientX - rect.left, y: t.clientY - rect.top, cx: t.clientX, cy: t.clientY };
+    }
+
+    stage.addEventListener("pointerdown", (e) => {
+      const pt = getStageCoords(e);
+
+      if (activeTool === "magnifier") {
+        updateMagnifier(pt.cx, pt.cy);
+        return;
+      }
+
+      if (e.target === canvas || e.target === stage || e.target === bgLayer) {
+        clearSelection();
+      }
+
+      if (activeTool === "select") return;
+
+      if (activeTool === "laser") {
+        const dot = document.getElementById("laserDot");
+        dot.style.display = "block";
+        dot.style.left = pt.x + "px";
+        dot.style.top = pt.y + "px";
+        isDrawing = true;
+        return;
+      }
+
+      if (activeTool === "finger" || activeTool === "arrow") {
+        pointerGuide.textContent = activeTool === "finger" ? "👆" : "➤";
+        pointerGuide.style.color = activeTool === "arrow" ? "#dc2626" : "";
+        pointerGuide.style.display = "block";
+        pointerGuide.style.left = pt.x + "px";
+        pointerGuide.style.top = pt.y + "px";
+        isDrawing = true;
+        return;
+      }
+
+      if (activeTool === "text") {
+        const txt = prompt("متن یا عبارت ریاضی را وارد کنید:");
+        if (txt) {
+          addItem(`<div style="font-size:20px;font-weight:700;color:${penColor};white-space:pre-line;">${escapeHtml(txt)}</div>`, pt.x, pt.y);
+        }
+        return;
+      }
+
+      if (e.target !== canvas) return;
+      isDrawing = true;
+      startPt = pt;
+      smartPoints = [pt];
+      canvasSnapshot = ctx.getImageData(0, 0, canvas.width, canvas.height);
+
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(pt.x, pt.y);
+    });
+
+    stage.addEventListener("pointermove", (e) => {
+      const pt = getStageCoords(e);
+
+      if (activeTool === "magnifier") {
+        updateMagnifier(pt.cx, pt.cy);
+        return;
+      }
+
+      if (!isDrawing) return;
+
+      if (activeTool === "laser") {
+        const dot = document.getElementById("laserDot");
+        dot.style.left = pt.x + "px";
+        dot.style.top = pt.y + "px";
+        return;
+      }
+
+      if (activeTool === "finger" || activeTool === "arrow") {
+        pointerGuide.style.left = pt.x + "px";
+        pointerGuide.style.top = pt.y + "px";
+        return;
+      }
+
+      smartPoints.push(pt);
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      if (activeTool === "eraser") {
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.lineWidth = penSize * 6;
+        ctx.lineTo(pt.x, pt.y);
+        ctx.stroke();
+      } else if (activeTool === "highlighter") {
+        ctx.globalAlpha = 0.32;
+        ctx.strokeStyle = penColor;
+        ctx.lineWidth = penSize * 4.5;
+        ctx.lineTo(pt.x, pt.y);
+        ctx.stroke();
+      } else if (activeTool === "pen" || activeTool === "smart") {
+        ctx.strokeStyle = penColor;
+        ctx.lineWidth = penSize;
+        ctx.lineTo(pt.x, pt.y);
+        ctx.stroke();
+      } else if (activeTool === "line" || activeTool === "dashed") {
+        ctx.putImageData(canvasSnapshot, 0, 0);
+        ctx.strokeStyle = penColor;
+        ctx.lineWidth = penSize;
+        ctx.setLineDash(activeTool === "dashed" ? [10, 8] : []);
+        ctx.beginPath();
+        ctx.moveTo(startPt.x, startPt.y);
+        ctx.lineTo(pt.x, pt.y);
+        ctx.stroke();
+      }
+      ctx.restore();
+    });
+
+    window.addEventListener("pointerup", () => {
+      if (!isDrawing) return;
+      isDrawing = false;
+
+      if (activeTool === "laser") {
+        setTimeout(() => { document.getElementById("laserDot").style.display = "none"; }, 350);
+        return;
+      }
+      if (activeTool === "finger" || activeTool === "arrow") {
+        return;
+      }
+
+      if (activeTool === "smart" && smartPoints.length > 6) {
+        ctx.putImageData(canvasSnapshot, 0, 0);
+        drawRecognizedShape(smartPoints);
+      }
+      ctx.restore();
+      pushUndo();
+    });
+
+    function drawRecognizedShape(pts) {
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      pts.forEach(p => {
+        if (p.x < minX) minX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y > maxY) maxY = p.y;
+      });
+      const w = maxX - minX;
+      const h = maxY - minY;
+      const first = pts[0];
+      const last = pts[pts.length - 1];
+      const distEnd = Math.hypot(last.x - first.x, last.y - first.y);
+
+      ctx.save();
+      ctx.strokeStyle = penColor;
+      ctx.lineWidth = penSize;
+      ctx.beginPath();
+
+      if (distEnd > Math.max(w, h) * 0.65 && Math.min(w, h) < 28) {
+        ctx.moveTo(first.x, first.y);
+        ctx.lineTo(last.x, last.y);
+      } else if (Math.abs(w - h) < Math.max(w, h) * 0.25 && distEnd < Math.max(w, h) * 0.5) {
+        const cx = (minX + maxX) / 2;
+        const cy = (minY + maxY) / 2;
+        const r = Math.max(w, h) / 2;
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      } else {
+        ctx.rect(minX, minY, w, h);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function updateMagnifier(clientX, clientY) {
+      magLens.style.display = "block";
+      magLens.style.left = clientX + "px";
+      magLens.style.top = clientY + "px";
+      magCtx.clearRect(0, 0, magCanvas.width, magCanvas.height);
+      magCtx.fillStyle = "#ffffff";
+      magCtx.fillRect(0, 0, magCanvas.width, magCanvas.height);
+
+      const rect = stage.getBoundingClientRect();
+      const sx = clientX - rect.left;
+      const sy = clientY - rect.top;
+      const zoom = 2.2;
+      const srcW = magCanvas.width / zoom;
+      const srcH = magCanvas.height / zoom;
+
+      magCtx.drawImage(
+        canvas,
+        Math.max(0, sx - srcW / 2),
+        Math.max(0, sy - srcH / 2),
+        srcW,
+        srcH,
+        0,
+        0,
+        magCanvas.width,
+        magCanvas.height
+      );
+    }
+
+    function addItem(innerHtml, x = 130, y = 100) {
+      clearSelection();
+      const el = document.createElement("div");
+      el.className = "board-obj selected";
+      el.style.left = x + "px";
+      el.style.top = y + "px";
+      el.style.transform = "scale(1)";
+      el.dataset.scale = "1";
+
+      el.innerHTML = `
+        <button class="obj-del" title="حذف">✕</button>
+        <div class="obj-body">${innerHtml}</div>
+        <button class="obj-resize" title="تغییر اندازه">⤢</button>
+      `;
+
+      el.querySelector(".obj-del").addEventListener("pointerdown", (ev) => {
+        ev.stopPropagation();
+        el.remove();
+      });
+
+      let mode = null;
+      let startClientX = 0, startClientY = 0;
+      let origLeft = 0, origTop = 0, origScale = 1;
+
+      el.addEventListener("pointerdown", (ev) => {
+        if (ev.target.classList.contains("obj-del")) return;
+        if (ev.target.closest(".clock-hand") || ev.target.closest(".ruler-drag-handle")) return;
+        ev.stopPropagation();
+        clearSelection();
+        el.classList.add("selected");
+
+        if (itemsLocked) return;
+
+        startClientX = ev.clientX;
+        startClientY = ev.clientY;
+        origLeft = el.offsetLeft;
+        origTop = el.offsetTop;
+        origScale = parseFloat(el.dataset.scale || "1");
+        mode = ev.target.classList.contains("obj-resize") ? "resize" : "move";
+        el.setPointerCapture(ev.pointerId);
+      });
+
+      el.addEventListener("pointermove", (ev) => {
+        if (!mode || itemsLocked) return;
+        const dx = ev.clientX - startClientX;
+        const dy = ev.clientY - startClientY;
+        if (mode === "move") {
+          el.style.left = (origLeft + dx) + "px";
+          el.style.top = (origTop + dy) + "px";
+        } else if (mode === "resize") {
+          const nextScale = Math.max(0.45, Math.min(3.2, origScale + (dx + dy) / 140));
+          el.dataset.scale = nextScale.toFixed(2);
+          el.style.transform = `scale(${nextScale})`;
+        }
+      });
+
+      el.addEventListener("pointerup", () => {
+        mode = null;
+      });
+
+      itemsLayer.appendChild(el);
+      return el;
+    }
+
+    function setTool(tool, btn) {
+      if ((tool === "finger" || tool === "arrow") && activeTool === tool) {
+        activeTool = "pen";
+        pointerGuide.style.display = "none";
+        document.querySelectorAll("#subBar .tool-chip").forEach(b => b.classList.remove("active"));
+        const penBtn = document.querySelector("#subBar .tool-chip[data-tool='pen']");
+        if (penBtn) penBtn.classList.add("active");
+        return;
+      }
+
+      activeTool = tool;
+      pointerGuide.style.display = "none";
+      magLens.style.display = tool === "magnifier" ? "block" : "none";
+      document.querySelectorAll("#subBar .tool-chip").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
+    function appendLockButtonToSubBar() {
+      const lockBtn = document.createElement("button");
+      lockBtn.id = "lockToggleBtn";
+      lockBtn.className = "lock-toggle-btn" + (itemsLocked ? " locked" : "");
+      lockBtn.textContent = itemsLocked ? "🔒 ابزارها قفل است (باز کردن)" : "🔓 قفل کردن ابزارها";
+      lockBtn.onclick = toggleItemsLock;
+      subBar.prepend(lockBtn);
+    }
+
+    function toFaDigits(num) {
+      return String(num).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+    }
+
+    function insertDynamicRuler(initialMaxCm = 15) {
+      const wrapper = addItem(`
+        <div class="dyn-ruler">
+          <div class="ruler-ticks"></div>
+          <div class="ruler-drag-handle" title="بکشید تا خط‌کش بزرگ‌تر یا کوچک‌تر شود">↔</div>
+        </div>
+      `, 90, 140);
+
+      const ticksEl = wrapper.querySelector(".ruler-ticks");
+      const handleEl = wrapper.querySelector(".ruler-drag-handle");
+      let maxCm = initialMaxCm;
+
+      function renderTicks(cmCount) {
+        let html = "";
+        for (let i = 0; i < cmCount; i++) {
+          html += `<div class="ruler-cm-slot half"><span class="ruler-num">${toFaDigits(i)}</span></div>`;
+        }
+        html += `<div class="ruler-cm-slot" style="width:1px;"><span class="ruler-num">${toFaDigits(cmCount)}</span></div>`;
+        ticksEl.innerHTML = html;
+      }
+
+      renderTicks(maxCm);
+
+      let dragging = false;
+      let startX = 0;
+      let startCm = maxCm;
+
+      handleEl.addEventListener("pointerdown", (ev) => {
+        ev.stopPropagation();
+        ev.preventDefault();
+        dragging = true;
+        startX = ev.clientX;
+        startCm = maxCm;
+        handleEl.setPointerCapture(ev.pointerId);
+      });
+      handleEl.addEventListener("pointermove", (ev) => {
+        if (!dragging) return;
+        ev.stopPropagation();
+        const deltaCm = Math.round((ev.clientX - startX) / 26);
+        const nextCm = Math.max(3, Math.min(35, startCm + deltaCm));
+        if (nextCm !== maxCm) {
+          maxCm = nextCm;
+          renderTicks(maxCm);
+        }
+      });
+      handleEl.addEventListener("pointerup", (ev) => {
+        if (!dragging) return;
+        ev.stopPropagation();
+        dragging = false;
+      });
+    }
+
+    function openCategory(cat, btn) {
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      subBar.classList.add("open");
+      subBar.innerHTML = "";
+
+      if (cat === "draw") {
+        subBar.innerHTML = `
+          <button class="tool-chip ${activeTool==='select'?'active':''}" onclick="setTool('select',this)">✋ انتخاب و جابجایی</button>
+          <button class="tool-chip ${activeTool==='pen'?'active':''}" data-tool="pen" onclick="setTool('pen',this)">✏️ قلم آزاد</button>
+          <button class="tool-chip ${activeTool==='smart'?'active':''}" onclick="setTool('smart',this)">🪄 قلم هوشمند</button>
+          <button class="tool-chip ${activeTool==='line'?'active':''}" onclick="setTool('line',this)">📏 خط صاف</button>
+          <button class="tool-chip ${activeTool==='dashed'?'active':''}" onclick="setTool('dashed',this)">┄ خط‌چین</button>
+          <button class="tool-chip ${activeTool==='highlighter'?'active':''}" onclick="setTool('highlighter',this)">🖍️ هایلایت</button>
+          <button class="tool-chip ${activeTool==='eraser'?'active':''}" onclick="setTool('eraser',this)">🧽 پاک‌کن</button>
+          <button class="tool-chip ${activeTool==='laser'?'active':''}" onclick="setTool('laser',this)">🔴 لیزر</button>
+          <button class="tool-chip ${activeTool==='finger'?'active':''}" onclick="setTool('finger',this)">👆 انگشت</button>
+          <button class="tool-chip ${activeTool==='arrow'?'active':''}" onclick="setTool('arrow',this)">➤ سر فلش</button>
+          <button class="tool-chip ${activeTool==='text'?'active':''}" onclick="setTool('text',this)">🔤 متن</button>
+          <button class="tool-chip ${activeTool==='magnifier'?'active':''}" onclick="setTool('magnifier',this)">🔍 ذره‌بین</button>
+          <input type="color" value="${penColor}" onchange="penColor=this.value" title="رنگ قلم" />
+          <input type="range" min="1" max="14" value="${penSize}" onchange="penSize=Number(this.value)" title="ضخامت" />
+          <button class="tool-chip" onclick="redoBoard()">↪️ تکرار</button>
+          <button class="tool-chip" onclick="clearBoardAll()">🗑️ پاک کردن تخته</button>
+          <button class="tool-chip" onclick="addNewPage()">📄 صفحه جدید (${pages.length})</button>
+        `;
+      } else if (cat === "geo2d") {
+        const shapes2d = [
+          ["مربع", `<svg width="64" height="64"><rect x="8" y="8" width="48" height="48" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/></svg>`],
+          ["مستطیل", `<svg width="84" height="54"><rect x="6" y="7" width="72" height="40" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/></svg>`],
+          ["مثلث", `<svg width="68" height="64"><polygon points="34,6 8,56 60,56" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/></svg>`],
+          ["قائم‌الزاویه", `<svg width="68" height="64"><polygon points="10,10 10,56 58,56" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2.5"/></svg>`],
+          ["متساوی‌الساقین", `<svg width="68" height="64"><polygon points="34,6 14,56 54,56" fill="#fae8ff" stroke="#a21caf" stroke-width="2.5"/></svg>`],
+          ["دایره", `<svg width="64" height="64"><circle cx="32" cy="32" r="24" fill="#fce7f3" stroke="#db2777" stroke-width="2.5"/></svg>`],
+          ["بیضی", `<svg width="82" height="54"><ellipse cx="41" cy="27" rx="34" ry="20" fill="#cffafe" stroke="#0891b2" stroke-width="2.5"/></svg>`],
+          ["لوزی", `<svg width="66" height="66"><polygon points="33,5 61,33 33,61 5,33" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.5"/></svg>`],
+          ["متوازی‌الاضلاع", `<svg width="82" height="54"><polygon points="18,8 76,8 64,46 6,46" fill="#ffedd5" stroke="#ea580c" stroke-width="2.5"/></svg>`],
+          ["ذوزنقه", `<svg width="82" height="54"><polygon points="20,10 62,10 76,44 6,44" fill="#f1f5f9" stroke="#334155" stroke-width="2.5"/></svg>`],
+          ["پنج‌ضلعی", `<svg width="66" height="66"><polygon points="33,6 60,26 50,58 16,58 6,26" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/></svg>`],
+          ["شش‌ضلعی", `<svg width="68" height="66"><polygon points="20,8 48,8 62,33 48,58 20,58 6,33" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/></svg>`],
+          ["هشت‌ضلعی", `<svg width="66" height="66"><polygon points="22,6 44,6 60,22 60,44 44,60 22,60 6,44 6,22" fill="#fdf2f8" stroke="#be185d" stroke-width="2.5"/></svg>`],
+          ["ستاره", `<svg width="68" height="68"><polygon points="34,5 43,24 64,27 49,41 53,62 34,52 15,62 19,41 4,27 25,24" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/></svg>`]
+        ];
+        shapes2d.forEach(([name, svg]) => {
+          const b = document.createElement("button");
+          b.className = "tool-chip";
+          b.textContent = name;
+          b.onclick = () => addItem(svg);
+          subBar.appendChild(b);
+        });
+      } else if (cat === "geo3d") {
+        const items3d = [
+          ["مکعب", `<div style="padding:10px 14px;background:#dbeafe;border:2px solid #2563eb;border-radius:10px;font-weight:700;">🧊 مکعب</div>`],
+          ["مکعب‌مستطیل", `<div style="padding:10px 16px;background:#e0f2fe;border:2px solid #0284c7;border-radius:10px;font-weight:700;">📦 مکعب‌مستطیل</div>`],
+          ["کره", `<div style="width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#bae6fd,#0284c7);border:2px solid #0369a1;"></div>`],
+          ["استوانه", `<div style="padding:12px 16px;background:#fef9c3;border:2px solid #ca8a04;border-radius:16px;font-weight:700;">🥫 استوانه</div>`],
+          ["مخروط", `<div style="padding:10px 14px;background:#fae8ff;border:2px solid #a21caf;border-radius:10px;font-weight:700;">🔺 مخروط</div>`],
+          ["هرم", `<div style="padding:10px 14px;background:#ffedd5;border:2px solid #ea580c;border-radius:10px;font-weight:700;">⛰️ هرم</div>`],
+          ["منشور", `<div style="padding:10px 14px;background:#dcfce7;border:2px solid #16a34a;border-radius:10px;font-weight:700;">📐 منشور</div>`],
+          ["گسترده مکعب", `<div style="display:grid;grid-template-columns:repeat(4,24px);gap:2px;background:#fff;padding:4px;"><div></div><div style="width:24px;height:24px;border:1.5px solid #2563eb;background:#dbeafe"></div><div></div><div></div><div style="width:24px;height:24px;border:1.5px solid #2563eb;background:#dbeafe"></div><div style="width:24px;height:24px;border:1.5px solid #2563eb;background:#dbeafe"></div><div style="width:24px;height:24px;border:1.5px solid #2563eb;background:#dbeafe"></div><div style="width:24px;height:24px;border:1.5px solid #2563eb;background:#dbeafe"></div><div></div><div style="width:24px;height:24px;border:1.5px solid #2563eb;background:#dbeafe"></div><div></div><div></div></div>`],
+          ["گسترده هرم", `<div style="padding:8px 12px;border:1.5px dashed #ea580c;border-radius:8px;background:#fff7ed;font-size:12px;font-weight:700;">گسترده هرم</div>`],
+          ["گسترده استوانه", `<div style="padding:8px 12px;border:1.5px dashed #ca8a04;border-radius:8px;background:#fefce8;font-size:12px;font-weight:700;">گسترده استوانه</div>`]
+        ];
+        items3d.forEach(([name, html]) => {
+          const b = document.createElement("button");
+          b.className = "tool-chip";
+          b.textContent = name;
+          b.onclick = () => addItem(html);
+          subBar.appendChild(b);
+        });
+      } else if (cat === "frac") {
+        subBar.innerHTML = `
+          <span>صورت:</span><input id="fNum" type="number" min="1" max="12" value="2" style="width:48px;padding:4px;border-radius:6px;border:1px solid #cbd5e1;" />
+          <span>مخرج:</span><input id="fDen" type="number" min="1" max="12" value="4" style="width:48px;padding:4px;border-radius:6px;border:1px solid #cbd5e1;" />
+          <button class="tool-chip" onclick="insertFraction('circle')">کسر دایره‌ای</button>
+          <button class="tool-chip" onclick="insertFraction('bar')">کسر نواری</button>
+          <button class="tool-chip" onclick="insertSymmetryLine('v')">خط تقارن عمودی</button>
+          <button class="tool-chip" onclick="insertSymmetryLine('h')">خط تقارن افقی</button>
+        `;
+      } else if (cat === "arrows") {
+        const arrows = [
+          ["راست", "➡️", "#dc2626"], ["چپ", "⬅️", "#2563eb"], ["بالا", "⬆️", "#16a34a"], ["پایین", "⬇️", "#ea580c"],
+          ["دوطرفه", "↔️", "#7c3aed"], ["خمیده", "↪️", "#db2777"], ["نقطه‌چین", "⇢", "#0891b2"], ["توپر", "➔", "#b45309"],
+          ["زاویه‌دار", "↗️", "#0d9488"], ["سر فلش", "➤", "#0f172a"]
+        ];
+        arrows.forEach(([label, icon, col]) => {
+          const b = document.createElement("button");
+          b.className = "tool-chip";
+          b.textContent = `${icon} ${label}`;
+          b.onclick = () => addItem(`<div style="font-size:34px;color:${col};">${icon}</div>`);
+          subBar.appendChild(b);
+        });
+      } else if (cat === "axes") {
+        subBar.innerHTML = `
+          <button class="tool-chip" onclick="insertAxis('0-10')">محور ۰ تا ۱۰</button>
+          <button class="tool-chip" onclick="insertAxis('0-20')">محور ۰ تا ۲۰</button>
+          <button class="tool-chip" onclick="insertAxis('signed')">محور منفی و مثبت</button>
+          <button class="tool-chip" onclick="insertAxis('empty')">محور خالی</button>
+          <button class="tool-chip" onclick="insertAxis('jump')">محور با کمان جمع</button>
+          <button class="tool-chip" onclick="insertAxis('coord')">دستگاه مختصات</button>
+        `;
+      } else if (cat === "g12") {
+        const clockBtn = document.createElement("button");
+        clockBtn.className = "tool-chip active";
+        clockBtn.textContent = "🕒 ساعت آموزشی";
+        clockBtn.onclick = () => insertInteractiveClock();
+        subBar.appendChild(clockBtn);
+
+        const lblTally = document.createElement("span");
+        lblTally.className = "sub-group-label";
+        lblTally.textContent = "چوب‌خط رنگی:";
+        subBar.appendChild(lblTally);
+
+        const tallyColors = [
+          ["قرمز", "#dc2626"], ["آبی", "#2563eb"], ["سبز", "#16a34a"], ["نارنجی", "#ea580c"]
+        ];
+        tallyColors.forEach(([cname, hex]) => {
+          const b = document.createElement("button");
+          b.className = "tool-chip";
+          b.style.borderRight = `5px solid ${hex}`;
+          b.textContent = `چوب‌خط ${cname}`;
+          b.onclick = () => addItem(`<div style="width:9px;height:54px;background:${hex};border-radius:5px;box-shadow:0 1px 3px rgba(0,0,0,0.2);"></div>`);
+          subBar.appendChild(b);
+        });
+
+        const crossBtn = document.createElement("button");
+        crossBtn.className = "tool-chip";
+        crossBtn.style.borderRight = "5px solid #dc2626";
+        crossBtn.textContent = "چوب‌خط ۵ (خط اریب)";
+        crossBtn.onclick = () => addItem(`<svg width="82" height="58" viewBox="0 0 82 58"><line x1="6" y1="50" x2="76" y2="8" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/></svg>`);
+        subBar.appendChild(crossBtn);
+
+        const bundleBtn = document.createElement("button");
+        bundleBtn.className = "tool-chip";
+        bundleBtn.textContent = "بسته ۵تایی آماده";
+        bundleBtn.onclick = () => addItem(`
+          <svg width="84" height="58" viewBox="0 0 84 58">
+            <line x1="16" y1="6" x2="16" y2="52" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+            <line x1="34" y1="6" x2="34" y2="52" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+            <line x1="52" y1="6" x2="52" y2="52" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+            <line x1="70" y1="6" x2="70" y2="52" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+            <line x1="6" y1="48" x2="78" y2="10" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+        `);
+        subBar.appendChild(bundleBtn);
+
+        const lblObj = document.createElement("span");
+        lblObj.className = "sub-group-label";
+        lblObj.textContent = "اشکال و شمارش:";
+        subBar.appendChild(lblObj);
+
+        const basicIcons = [
+          ["پروانه", "🦋"], ["سیب", "🍎"], ["مداد", "✏️"], ["گل", "🌸"],
+          ["بادکنک", "🎈"], ["کفشدوزک", "🐞"], ["قلب", "❤️"]
+        ];
+        basicIcons.forEach(([name, em]) => {
+          const b = document.createElement("button");
+          b.className = "tool-chip";
+          b.textContent = `${em} ${name}`;
+          b.onclick = () => addItem(`<div style="font-size:34px;">${em}</div>`);
+          subBar.appendChild(b);
+        });
+
+        const baseBlocks = [
+          ["مکعب یکی (۱)", `<div style="width:22px;height:22px;background:#38bdf8;border:1.5px solid #0284c7;border-radius:4px;"></div>`],
+          ["ده‌تایی (۱۰)", `<div style="display:flex;flex-direction:column;gap:1px;background:#bbf7d0;padding:2px;border:1.5px solid #16a34a;border-radius:5px;">${'<div style="width:16px;height:6px;background:#22c55e;border:1px solid #15803d;"></div>'.repeat(10)}</div>`],
+          ["صدتایی (۱۰۰)", `<div style="display:grid;grid-template-columns:repeat(10,10px);gap:1px;background:#fef08a;padding:3px;border:1.5px solid #ca8a04;border-radius:5px;">${'<div style="width:10px;height:10px;background:#eab308;"></div>'.repeat(100)}</div>`],
+          ["جدول ۱۰تایی", `<div style="display:grid;grid-template-columns:repeat(5,28px);grid-template-rows:repeat(2,28px);gap:2px;background:#fff;padding:4px;border:1.5px solid #334155;border-radius:6px;">${'<span style="border:1px solid #64748b;display:flex;align-items:center;justify-content:center;"></span>'.repeat(10)}</div>`]
+        ];
+        baseBlocks.forEach(([label, html]) => {
+          const b = document.createElement("button");
+          b.className = "tool-chip";
+          b.textContent = label;
+          b.onclick = () => addItem(html);
+          subBar.appendChild(b);
+        });
+
+        const lblCuis = document.createElement("span");
+        lblCuis.className = "sub-group-label";
+        lblCuis.textContent = "کوییزنر ۱ تا ۱۰:";
+        subBar.appendChild(lblCuis);
+
+        const cuisColors = [
+          [1, "سفید", "#f8fafc", "#0f172a"], [2, "قرمز", "#ef4444", "#ffffff"],
+          [3, "سبز روشن", "#22c55e", "#ffffff"], [4, "بنفش", "#a855f7", "#ffffff"],
+          [5, "زرد", "#eab308", "#0f172a"], [6, "سبز تیره", "#15803d", "#ffffff"],
+          [7, "مشکی", "#1e293b", "#ffffff"], [8, "قهوه‌ای", "#92400e", "#ffffff"],
+          [9, "آبی", "#2563eb", "#ffffff"], [10, "نارنجی", "#f97316", "#ffffff"]
+        ];
+        cuisColors.forEach(([val, cname, bg, fg]) => {
+          const b = document.createElement("button");
+          b.className = "tool-chip";
+          b.style.borderRight = `5px solid ${bg === '#f8fafc' ? '#94a3b8' : bg}`;
+          b.textContent = `کوییزنر ${val} (${cname})`;
+          b.onclick = () => addItem(`<div style="width:${val*22}px;height:28px;background:${bg};color:${fg};border:1.5px solid #334155;border-radius:5px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">${val}</div>`);
+          subBar.appendChild(b);
+        });
+
+        const lblCoins = document.createElement("span");
+        lblCoins.className = "sub-group-label";
+        lblCoins.textContent = "سکه‌های آموزشی:";
+        subBar.appendChild(lblCoins);
+
+        [1, 10, 50, 100, 250, 500].forEach(coinVal => {
+          const b = document.createElement("button");
+          b.className = "tool-chip";
+          b.textContent = `🪙 ${coinVal} ریالی`;
+          b.onclick = () => addItem(`
+            <div style="width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fde047,#d97706);border:3px solid #92400e;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;color:#451a03;box-shadow:0 3px 8px rgba(0,0,0,0.2);">
+              <span style="font-size:14px;">${coinVal}</span>
+              <span style="font-size:9.5px;">ریال</span>
+            </div>
+          `);
+          subBar.appendChild(b);
+        });
+      } else if (cat === "tools") {
+        subBar.innerHTML = `
+          <button class="tool-chip active" onclick="insertDynamicRuler(15)">📏 خط‌کش ۱۵ سانتی‌متری (قابل کشیدن)</button>
+          <button class="tool-chip" onclick="addItem('<div style=\\'width:150px;height:78px;border-radius:78px 78px 0 0;background:rgba(219,234,254,0.85);border:2px solid #2563eb;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font-size:11px;font-weight:700;\\'>نقاله ۱۸۰°</div>')">📐 نقاله ۱۸۰ درجه</button>
+          <button class="tool-chip" onclick="addItem('<table dir=\\'ltr\\' style=\\'border-collapse:collapse;background:#fff;font-weight:700;font-size:13px;\\'><tr><th style=\\'border:1.5px solid #1e293b;padding:6px 14px;background:#dcfce7;\\'>دهگان</th><th style=\\'border:1.5px solid #1e293b;padding:6px 14px;background:#fef9c3;\\'>یکان</th></tr><tr><td contenteditable style=\\'border:1.5px solid #1e293b;padding:9px;text-align:center;\\'>۰</td><td contenteditable style=\\'border:1.5px solid #1e293b;padding:9px;text-align:center;\\'>۰</td></tr></table>')">🔢 جدول ۲ رقمی (دهگان | یکان)</button>
+          <button class="tool-chip" onclick="addItem('<table dir=\\'ltr\\' style=\\'border-collapse:collapse;background:#fff;font-weight:700;font-size:13px;\\'><tr><th style=\\'border:1.5px solid #1e293b;padding:6px 14px;background:#dbeafe;\\'>صدگان</th><th style=\\'border:1.5px solid #1e293b;padding:6px 14px;background:#dcfce7;\\'>دهگان</th><th style=\\'border:1.5px solid #1e293b;padding:6px 14px;background:#fef9c3;\\'>یکان</th></tr><tr><td contenteditable style=\\'border:1.5px solid #1e293b;padding:9px;text-align:center;\\'>۰</td><td contenteditable style=\\'border:1.5px solid #1e293b;padding:9px;text-align:center;\\'>۰</td><td contenteditable style=\\'border:1.5px solid #1e293b;padding:9px;text-align:center;\\'>۰</td></tr></table>')">🔢 جدول ۳ رقمی (صدگان | دهگان | یکان)</button>
+          <button class="tool-chip" onclick="addItem('<table dir=\\'ltr\\' style=\\'border-collapse:collapse;background:#fff;font-weight:700;font-size:13px;\\'><tr><th style=\\'border:1.5px solid #1e293b;padding:6px 12px;background:#fae8ff;\\'>هزارگان</th><th style=\\'border:1.5px solid #1e293b;padding:6px 12px;background:#dbeafe;\\'>صدگان</th><th style=\\'border:1.5px solid #1e293b;padding:6px 12px;background:#dcfce7;\\'>دهگان</th><th style=\\'border:1.5px solid #1e293b;padding:6px 12px;background:#fef9c3;\\'>یکان</th></tr><tr><td contenteditable style=\\'border:1.5px solid #1e293b;padding:9px;text-align:center;\\'>۰</td><td contenteditable style=\\'border:1.5px solid #1e293b;padding:9px;text-align:center;\\'>۰</td><td contenteditable style=\\'border:1.5px solid #1e293b;padding:9px;text-align:center;\\'>۰</td><td contenteditable style=\\'border:1.5px solid #1e293b;padding:9px;text-align:center;\\'>۰</td></tr></table>')">🔢 جدول ۴ رقمی (هزارگان تا یکان)</button>
+          <button class="tool-chip" onclick="insertFormulaBuilder()">∑ فرمول‌ساز</button>
+          <button class="tool-chip" onclick="insertFloatingCalc()">🧮 ماشین‌حساب</button>
+        `;
+      } else if (cat === "stickers") {
+        ["👆", "👋", "⬆️", "🎯", "⭐", "✅", "💡", "🏆"].forEach(st => {
+          const b = document.createElement("button");
+          b.className = "tool-chip";
+          b.textContent = st;
+          b.onclick = () => addItem(`<div style="font-size:38px;">${st}</div>`);
+          subBar.appendChild(b);
+        });
+        const up = document.createElement("input");
+        up.type = "file";
+        up.accept = "image/*,.gif";
+        up.onchange = (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          const url = URL.createObjectURL(f);
+          addItem(`<img src="${url}" style="max-width:150px;max-height:150px;display:block;border-radius:8px;" />`);
+        };
+        subBar.appendChild(up);
+      } else if (cat === "focus") {
+        subBar.innerHTML = `
+          <button class="tool-chip" onclick="toggleSpotlight()">🔦 نورافکن تمرکز</button>
+          <button class="tool-chip" onclick="toggleCurtain('curtainTop')">پردۀ بالا</button>
+          <button class="tool-chip" onclick="toggleCurtain('curtainBottom')">پردۀ پایین</button>
+          <button class="tool-chip" onclick="startClassTimer(60)">⏱️ تایمر ۱ دقیقه</button>
+          <button class="tool-chip" onclick="startClassTimer(180)">⏱️ تایمر ۳ دقیقه</button>
+        `;
+      } else if (cat === "bg") {
+        const bgs = [
+          ["سفید ساده", "#ffffff", "none", "auto"],
+          ["شطرنجی ریز", "#ffffff", "linear-gradient(to right,rgba(148,163,184,0.25) 1px,transparent 1px),linear-gradient(to bottom,rgba(148,163,184,0.25) 1px,transparent 1px)", "18px 18px"],
+          ["شطرنجی درشت", "#ffffff", "linear-gradient(to right,rgba(148,163,184,0.35) 1px,transparent 1px),linear-gradient(to bottom,rgba(148,163,184,0.35) 1px,transparent 1px)", "45px 45px"],
+          ["نقطه‌چین", "#ffffff", "radial-gradient(rgba(100,116,139,0.5) 1.5px,transparent 1.5px)", "22px 22px"],
+          ["خط‌دار", "#ffffff", "repeating-linear-gradient(to bottom,transparent 0px,transparent 30px,rgba(59,130,246,0.3) 31px)", "100% 31px"],
+          ["دوخطی مشق", "#ffffff", "repeating-linear-gradient(to bottom,transparent 0px,transparent 14px,rgba(239,68,68,0.35) 15px,transparent 16px,transparent 34px,rgba(37,99,235,0.35) 35px)", "100% 35px"],
+          ["تخته سبز", "#14532d", "none", "auto"],
+          ["تخته سرمه‌ای", "#1e3a8a", "none", "auto"],
+          ["کاغذ کرم", "#fef3c7", "none", "auto"]
+        ];
+        bgs.forEach(([title, col, img, size]) => {
+          const btnBg = document.createElement("button");
+          btnBg.className = "tool-chip";
+          btnBg.textContent = title;
+          btnBg.onclick = () => {
+            bgLayer.style.backgroundColor = col;
+            bgLayer.style.backgroundImage = img;
+            bgLayer.style.backgroundSize = size;
+          };
+          subBar.appendChild(btnBg);
+        });
+        const galleryInp = document.createElement("input");
+        galleryInp.type = "file";
+        galleryInp.accept = "image/*";
+        galleryInp.onchange = (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          bgLayer.style.backgroundImage = `url('${URL.createObjectURL(f)}')`;
+          bgLayer.style.backgroundSize = "cover";
+        };
+        subBar.appendChild(galleryInp);
+      } else if (cat === "book") {
+        subBar.innerHTML = `
+          <input type="file" accept="image/*" onchange="loadBookPage(this)" />
+          <button class="tool-chip" onclick="zoomBook(0.15)">🔍+ بزرگ‌نمایی</button>
+          <button class="tool-chip" onclick="zoomBook(-0.15)">🔍- کوچک‌نمایی</button>
+        `;
+      }
+
+      appendLockButtonToSubBar();
+    }
+
+    function insertInteractiveClock() {
+      const id = "clk_" + Date.now();
+      let numsHtml = "";
+      for (let n = 1; n <= 12; n++) {
+        const angleRad = ((n * 30) - 90) * (Math.PI / 180);
+        const radius = 68;
+        const cx = 86 + radius * Math.cos(angleRad);
+        const cy = 86 + radius * Math.sin(angleRad);
+        const label = n === 12 ? "۱۲" : toFaDigits(n);
+        numsHtml += `<span class="clock-num" style="left:${cx}px;top:${cy}px;">${label}</span>`;
+      }
+
+      const cardHtml = `
+        <div class="edu-clock-card" id="${id}">
+          <div class="edu-clock-face" id="${id}_face">
+            ${numsHtml}
+            <div class="clock-hand hour-hand" id="${id}_hour" style="transform: rotate(0deg);" title="عقربه کوچک قرمز (ساعت)"></div>
+            <div class="clock-hand minute-hand" id="${id}_min" style="transform: rotate(0deg);" title="عقربه بزرگ مشکی (دقیقه)"></div>
+            <div class="clock-center-pin"></div>
+          </div>
+          <div class="clock-digital-readout" id="${id}_txt">ساعت ۱۲:۰۰</div>
+        </div>
+      `;
+
+      const wrapper = addItem(cardHtml, 150, 90);
+      const face = wrapper.querySelector(`#${id}_face`);
+      const hourHand = wrapper.querySelector(`#${id}_hour`);
+      const minHand = wrapper.querySelector(`#${id}_min`);
+      const readout = wrapper.querySelector(`#${id}_txt`);
+
+      let hourDeg = 0;
+      let minDeg = 0;
+      let activeHand = null;
+
+      function updateClockDisplay() {
+        hourHand.style.transform = `rotate(${hourDeg}deg)`;
+        minHand.style.transform = `rotate(${minDeg}deg)`;
+        const hrs = Math.round(((hourDeg % 360) + 360) % 360 / 30) || 12;
+        const mins = Math.round(((minDeg % 360) + 360) % 360 / 6) % 60;
+        readout.textContent = `ساعت ${toFaDigits(hrs)}:${String(toFaDigits(mins)).padStart(2, "۰")}`;
+      }
+
+      function angleFromFace(clientX, clientY) {
+        const r = face.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height / 2;
+        const rad = Math.atan2(clientY - cy, clientX - cx);
+        let deg = (rad * 180) / Math.PI + 90;
+        if (deg < 0) deg += 360;
+        return deg;
+      }
+
+      function bindHand(handEl, which) {
+        handEl.addEventListener("pointerdown", (ev) => {
+          ev.stopPropagation();
+          ev.preventDefault();
+          activeHand = which;
+          handEl.setPointerCapture(ev.pointerId);
+        });
+        handEl.addEventListener("pointermove", (ev) => {
+          if (activeHand !== which) return;
+          ev.stopPropagation();
+          const deg = angleFromFace(ev.clientX, ev.clientY);
+          if (which === "hour") hourDeg = deg;
+          else minDeg = deg;
+          updateClockDisplay();
+        });
+        handEl.addEventListener("pointerup", (ev) => {
+          if (activeHand === which) {
+            ev.stopPropagation();
+            activeHand = null;
+          }
+        });
+      }
+
+      bindHand(hourHand, "hour");
+      bindHand(minHand, "min");
+    }
+
+    function insertFraction(kind) {
+      const n = Math.max(1, Number(document.getElementById("fNum").value) || 1);
+      const d = Math.max(1, Number(document.getElementById("fDen").value) || 4);
+      if (kind === "bar") {
+        let cells = "";
+        for (let i = 0; i < d; i++) {
+          cells += `<div style="flex:1;height:28px;border:1.5px solid #1e293b;background:${i < n ? '#60a5fa' : '#ffffff'};"></div>`;
+        }
+        addItem(`<div style="width:210px;"><div style="text-align:center;font-weight:700;margin-bottom:4px;">${n}/${d}</div><div style="display:flex;">${cells}</div></div>`);
+      } else {
+        const deg = (Math.min(n, d) / d) * 360;
+        addItem(`<div style="text-align:center;"><div style="width:86px;height:86px;border-radius:50%;border:2px solid #1e293b;background:conic-gradient(#3b82f6 0deg ${deg}deg,#ffffff ${deg}deg 360deg);margin:auto;"></div><div style="font-weight:700;margin-top:4px;">${n}/${d}</div></div>`);
+      }
+    }
+
+    function insertSymmetryLine(dir) {
+      if (dir === "v") {
+        addItem(`<div style="width:2px;height:140px;border-left:2.5px dashed #ef4444;"></div>`);
+      } else {
+        addItem(`<div style="width:140px;height:2px;border-top:2.5px dashed #ef4444;"></div>`);
+      }
+    }
+
+    function insertAxis(type) {
+      if (type === "coord") {
+        addItem(`<div style="width:140px;height:140px;position:relative;border:1px solid #cbd5e1;background:#fff;"><div style="position:absolute;top:50%;left:0;right:0;height:2px;background:#0f172a;"></div><div style="position:absolute;left:50%;top:0;bottom:0;width:2px;background:#0f172a;"></div></div>`);
+        return;
+      }
+      const max = type === "0-20" ? 20 : 10;
+      let ticks = "";
+      for (let i = 0; i <= max; i++) {
+        const lbl = type === "empty" ? "" : (type === "signed" ? (i - Math.floor(max / 2)) : i);
+        ticks += `<div style="display:flex;flex-direction:column;align-items:center;min-width:18px;"><span>|</span><span style="font-size:10px;">${lbl}</span></div>`;
+      }
+      const arc = type === "jump" ? `<div style="height:18px;border-top:2px solid #2563eb;border-radius:40px 40px 0 0;margin:0 18px;"></div>` : "";
+      addItem(`<div style="background:#fff;padding:6px;border-radius:8px;">${arc}<div style="display:flex;border-bottom:2px solid #0f172a;">${ticks}</div></div>`);
+    }
+
+    function insertFormulaBuilder() {
+      const sym = prompt("عبارت یا فرمول را وارد کنید (مثال: مساحت مثلث = قاعده × ارتفاع ÷ ۲):");
+      if (sym) addItem(`<div style="padding:8px 12px;background:#eff6ff;border:1.5px solid #2563eb;border-radius:8px;font-weight:700;">${escapeHtml(sym)}</div>`);
+    }
+
+    function insertFloatingCalc() {
+      addItem(`
+        <div style="width:175px;background:#f8fafc;border:1.5px solid #64748b;border-radius:10px;padding:8px;direction:ltr;">
+          <input type="text" placeholder="12 + 8 * 2" style="width:100%;padding:5px;margin-bottom:6px;border:1px solid #cbd5e1;border-radius:6px;" />
+          <button type="button" onclick="const inp=this.previousElementSibling; try{inp.value=Function('return ('+inp.value+')')();}catch{inp.value='خطا';}" style="width:100%;padding:5px;background:#2563eb;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer;">محاسبه (=)</button>
+        </div>
+      `);
+    }
+
+    let spotOn = false;
+    function toggleSpotlight() {
+      spotOn = !spotOn;
+      document.getElementById("spotlight").style.display = spotOn ? "block" : "none";
+    }
+    stage.addEventListener("pointermove", (e) => {
+      if (!spotOn) return;
+      const r = stage.getBoundingClientRect();
+      const sp = document.getElementById("spotlight");
+      sp.style.setProperty("--sx", (e.clientX - r.left) + "px");
+      sp.style.setProperty("--sy", (e.clientY - r.top) + "px");
+    });
+
+    function toggleCurtain(id) {
+      const el = document.getElementById(id);
+      el.style.display = el.style.display === "block" ? "none" : "block";
+    }
+
+    let timerRef = null;
+    function startClassTimer(sec) {
+      clearInterval(timerRef);
+      const pill = document.getElementById("timerPill");
+      pill.style.display = "block";
+      let rem = sec;
+      const renderT = () => {
+        const m = String(Math.floor(rem / 60)).padStart(2, "0");
+        const s = String(rem % 60).padStart(2, "0");
+        pill.textContent = `${m}:${s}`;
+      };
+      renderT();
+      timerRef = setInterval(() => {
+        rem--;
+        renderT();
+        if (rem <= 0) { clearInterval(timerRef); pill.textContent = "پایان زمان"; }
+      }, 1000);
+    }
+
+    let bookScale = 1;
+    function loadBookPage(input) {
+      const f = input.files[0];
+      if (!f) return;
+      const layer = document.getElementById("bookLayer");
+      document.getElementById("bookImg").src = URL.createObjectURL(f);
+      layer.classList.add("active");
+      bookScale = 1;
+      layer.style.transform = "scale(1)";
+    }
+    function zoomBook(delta) {
+      bookScale = Math.max(0.4, Math.min(2.5, bookScale + delta));
+      document.getElementById("bookLayer").style.transform = `scale(${bookScale})`;
+    }
+
+    function addNewPage() {
+      pages[currentPage] = canvas.toDataURL();
+      pages.push(null);
+      currentPage = pages.length - 1;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      itemsLayer.innerHTML = "";
+      pushUndo();
+      openCategory("draw", document.querySelector('.cat-btn[data-cat="draw"]'));
+    }
+
+    function clearBoardAll() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      itemsLayer.innerHTML = "";
+      pushUndo();
+    }
+
+    // بخش قراردادن فایل بازی با لینک تمیز http://.../play?g=... بدون کلمه html و بدون عبارت طولانی
+    let loadedHtmlContent = "";
+    function openHtmlModal() { document.getElementById("htmlModal").classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function getCleanHttpHost() {
+      const h = (window.location.hostname || "").trim();
+      return h ? `http://${h}` : "http://takhteyar.ir";
+    }
+
+    document.getElementById("gameFileInput").addEventListener("change", (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        loadedHtmlContent = String(reader.result || "");
+        let hash = 0;
+        for (let i = 0; i < loadedHtmlContent.length; i++) {
+          hash = ((hash << 5) - hash) + loadedHtmlContent.charCodeAt(i);
+          hash |= 0;
+        }
+        const shortCode = Math.abs(hash).toString(36).slice(0, 4) || "g1";
+        document.getElementById("shortGameLink").value = `${getCleanHttpHost()}/play?g=${shortCode}`;
+      };
+      reader.readAsText(f);
+    });
+
+    function copyGameLink() {
+      const inp = document.getElementById("shortGameLink");
+      if (!inp.value) return;
+      inp.select();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(inp.value).catch(() => document.execCommand("copy"));
+      } else {
+        document.execCommand("copy");
+      }
+    }
+
+    function launchGameFullscreen() {
+      if (!loadedHtmlContent) return;
+      closeModal("htmlModal");
+      document.body.classList.add("game-only");
+      document.getElementById("standaloneGameView").srcdoc = loadedHtmlContent;
+    }
+
+    // ضبط تدریس
+    let recorder = null;
+    let recChunks = [];
+    let recCountdownTimer = null;
+    let recElapsedTimer = null;
+    let recAutoStopTimer = null;
+    let recDrawLoop = null;
+    let recSeconds = 0;
+    let activeMicStream = null;
+    let activeDisplayStream = null;
+    let latestVideoUrl = "";
+
+    function openRecordModal() {
+      if (recorder && recorder.state !== "inactive") return;
+      updateRecFormatHint();
+      document.getElementById("recMicErrorBox").classList.remove("open");
+      document.getElementById("recMicErrorBox").textContent = "";
+      document.getElementById("recModal").classList.add("open");
+    }
+
+    function showMicError(msg) {
+      const box = document.getElementById("recMicErrorBox");
+      box.textContent = msg;
+      box.classList.add("open");
+      document.getElementById("recModal").classList.add("open");
+    }
+
+    function updateRecFormatHint() {
+      const fmt = document.getElementById("recFormatSelect").value;
+      const hint = document.getElementById("recFormatHint");
+      if (fmt === "mp4_direct") {
+        hint.textContent = "تخته + صدا: MP4 مستقیم | فقط تصویر: MP4 مستقیم؛ نتیجه بر اساس گزارش مرورگر است، با آزمون کوتاه بررسی کنید.";
+      } else {
+        hint.textContent = "حالت خودکار: در صورت پشتیبانی مرورگر MP4 و در غیر این صورت WebM ذخیره می‌شود.";
+      }
+    }
+
+    function enterPhoneRecordingMode() {
+      closeModal("recModal");
+      document.body.classList.add("phone-rec-mode");
+    }
+
+    function exitPhoneRecordingMode() {
+      document.body.classList.remove("phone-rec-mode");
+    }
+
+    function formatRecTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function createCompositedBoardStream(fps = 24) {
+      const compCanvas = document.createElement("canvas");
+      compCanvas.width = Math.max(320, stage.clientWidth || 800);
+      compCanvas.height = Math.max(240, stage.clientHeight || 600);
+      const cctx = compCanvas.getContext("2d");
+
+      const renderFrame = () => {
+        compCanvas.width = Math.max(320, stage.clientWidth || 800);
+        compCanvas.height = Math.max(240, stage.clientHeight || 600);
+
+        const bgCol = getComputedStyle(bgLayer).backgroundColor || "#ffffff";
+        cctx.fillStyle = (!bgCol || bgCol === "rgba(0, 0, 0, 0)" || bgCol === "transparent") ? "#ffffff" : bgCol;
+        cctx.fillRect(0, 0, compCanvas.width, compCanvas.height);
+
+        const bookLayerEl = document.getElementById("bookLayer");
+        const bookImgEl = document.getElementById("bookImg");
+        if (bookLayerEl && bookLayerEl.classList.contains("active") && bookImgEl && bookImgEl.complete && bookImgEl.naturalWidth > 0) {
+          cctx.drawImage(bookImgEl, bookLayerEl.offsetLeft || 20, bookLayerEl.offsetTop || 20, bookImgEl.width * bookScale, bookImgEl.height * bookScale);
+        }
+
+        if (canvas.width > 0 && canvas.height > 0) {
+          cctx.drawImage(canvas, 0, 0, compCanvas.width, compCanvas.height);
+        }
+
+        if (pointerGuide && pointerGuide.style.display === "block") {
+          cctx.font = "34px Tahoma, sans-serif";
+          cctx.fillText(pointerGuide.textContent || "", parseFloat(pointerGuide.style.left) || 0, parseFloat(pointerGuide.style.top) || 0);
+        }
+      };
+
+      renderFrame();
+      recDrawLoop = setInterval(renderFrame, Math.round(1000 / fps));
+      return compCanvas.captureStream ? compCanvas.captureStream(fps) : null;
+    }
+
+    async function requestMicrophoneStreamWithDiagnosis() {
+      if (window.isSecureContext === false) {
+        return {
+          stream: null,
+          error: "مرورگر روی آدرس ناامن اجازه میکروفون نمی‌دهد. صفحه را روی آدرس HTTPS یا در مرورگر اصلی باز کنید."
+        };
+      }
+      if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+        return {
+          stream: null,
+          error: "این مرورگر یا محیط بازشده API میکروفون را مسدود کرده است. صفحه را در مرورگر اصلی باز کنید."
+        };
+      }
+
+      try {
+        const micStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+          video: false
+        });
+        const liveAudio = micStream.getAudioTracks().filter(t => t.readyState === "live");
+        liveAudio.forEach(t => { t.enabled = true; });
+        if (!liveAudio.length) {
+          return { stream: null, error: "میکروفون متصل شد اما ترک صدای فعالی در اختیار مرورگر قرار نگرفت." };
+        }
+        return { stream: micStream, error: "" };
+      } catch (err) {
+        const errName = (err && err.name) ? err.name : "";
+        if (errName === "NotAllowedError" || errName === "PermissionDeniedError") {
+          return {
+            stream: null,
+            error: "اجازه میکروفون رد شد یا مسدود است. در تنظیمات مرورگر برای این سایت مجوز میکروفون را فعال کنید."
+          };
+        }
+        if (errName === "NotFoundError" || errName === "DevicesNotFoundError") {
+          return { stream: null, error: "هیچ میکروفونی روی دستگاه پیدا نشد." };
+        }
+        return {
+          stream: null,
+          error: "دسترسی به میکروفون برقرار نشد. صفحه را در مرورگر اصلی با HTTPS باز کنید."
+        };
+      }
+    }
+
+    async function startRecordingSession(mode, isOneMinTest) {
+      const fmtPref = document.getElementById("recFormatSelect").value;
+      const qualPref = document.getElementById("recQualitySelect").value;
+      const fps = qualPref === "high" ? 25 : 15;
+
+      const needVideo = (mode === "av" || mode === "video");
+      const needAudio = (mode === "av" || mode === "audio");
+
+      let micTracks = [];
+      if (needAudio) {
+        const micRes = await requestMicrophoneStreamWithDiagnosis();
+        if (micRes.stream) {
+          activeMicStream = micRes.stream;
+          micTracks = activeMicStream.getAudioTracks().filter(t => t.readyState === "live");
+          micTracks.forEach(t => { t.enabled = true; });
+        } else {
+          if (mode === "audio") {
+            showMicError(micRes.error);
+            return;
+          }
+          const proceedVideoOnly = confirm(
+            micRes.error + "\n\nآیا می‌خواهید ضبط «فقط تصویر تخته» بدون صدا شروع شود؟"
+          );
+          if (!proceedVideoOnly) {
+            showMicError(micRes.error);
+            return;
+          }
+        }
+      }
+
+      let videoTracks = [];
+      if (needVideo) {
+        const boardStream = createCompositedBoardStream(fps);
+        if (!boardStream || typeof MediaRecorder === "undefined") {
+          alert("مرورگر شما از ضبط ویدیو پشتیبانی نمی‌کند.");
+          return;
+        }
+        videoTracks = boardStream.getVideoTracks();
+      }
+
+      const combinedTracks = [...videoTracks, ...micTracks];
+      if (!combinedTracks.length) return;
+
+      closeModal("recModal");
+      const hasAudio = micTracks.length > 0;
+      const finalStream = new MediaStream(combinedTracks);
+
+      const bar = document.getElementById("recBar");
+      const status = document.getElementById("recStatusText");
+      const timerTxt = document.getElementById("recTimerText");
+      const dot = document.getElementById("recDot");
+      const pauseBtn = document.getElementById("recPauseBtn");
+      const stopBtn = document.getElementById("recStopBtn");
+      const dlLink = document.getElementById("recDownloadLink");
+
+      clearInterval(recCountdownTimer);
+      clearInterval(recElapsedTimer);
+      clearTimeout(recAutoStopTimer);
+      bar.classList.add("open");
+      dot.classList.remove("paused");
+      pauseBtn.disabled = true;
+      stopBtn.disabled = true;
+      dlLink.style.display = "none";
+      pauseBtn.textContent = "⏸ مکث";
+      recSeconds = 0;
+      timerTxt.textContent = "00:00";
+
+      let count = 3;
+      status.textContent = `شروع ضبط در ${toFaDigits(count)}...`;
+      recCountdownTimer = setInterval(() => {
+        count--;
+        if (count > 0) {
+          status.textContent = `شروع ضبط در ${toFaDigits(count)}...`;
+        } else {
+          clearInterval(recCountdownTimer);
+          beginMediaRecording(finalStream, mode, hasAudio, fmtPref, qualPref, isOneMinTest);
+        }
+      }, 1000);
+    }
+
+    function beginMediaRecording(stream, mode, hasAudio, fmtPref, qualPref, isOneMinTest) {
+      const status = document.getElementById("recStatusText");
+      const timerTxt = document.getElementById("recTimerText");
+      const pauseBtn = document.getElementById("recPauseBtn");
+      const stopBtn = document.getElementById("recStopBtn");
+
+      try {
+        let candidates = [];
+        if (mode === "audio") {
+          candidates = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm"];
+        } else if (fmtPref === "mp4_direct") {
+          candidates = [
+            "video/mp4;codecs=avc1.42E01E,mp4a.40.2",
+            "video/mp4",
+            "video/webm;codecs=vp8,opus",
+            "video/webm"
+          ];
+        } else {
+          candidates = [
+            "video/webm;codecs=vp8,opus",
+            "video/webm;codecs=vp9,opus",
+            "video/mp4",
+            "video/webm"
+          ];
+        }
+
+        const chosenMime = candidates.find(m => typeof MediaRecorder.isTypeSupported === "function" && MediaRecorder.isTypeSupported(m)) || "";
+        const ext = mode === "audio"
+          ? (chosenMime.includes("mp4") ? "m4a" : "webm")
+          : (chosenMime.includes("mp4") ? "mp4" : "webm");
+
+        const opts = {};
+        if (chosenMime) opts.mimeType = chosenMime;
+        if (mode !== "audio") {
+          opts.videoBitsPerSecond = qualPref === "high" ? 2500000 : 1000000;
+        }
+
+        recChunks = [];
+        recorder = Object.keys(opts).length ? new MediaRecorder(stream, opts) : new MediaRecorder(stream);
+
+        recorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) recChunks.push(ev.data);
+        };
+
+        recorder.onstop = () => {
+          clearInterval(recDrawLoop);
+          clearTimeout(recAutoStopTimer);
+          if (activeMicStream) {
+            activeMicStream.getTracks().forEach(t => t.stop());
+            activeMicStream = null;
+          }
+          if (activeDisplayStream) {
+            activeDisplayStream.getTracks().forEach(t => t.stop());
+            activeDisplayStream = null;
+          }
+
+          const outType = recorder.mimeType || chosenMime || (mode === "audio" ? "audio/webm" : "video/webm");
+          const blob = new Blob(recChunks, { type: outType });
+          if (latestVideoUrl) URL.revokeObjectURL(latestVideoUrl);
+          latestVideoUrl = URL.createObjectURL(blob);
+
+          const fileName = `takhteyar-lesson.${ext}`;
+          const topDl = document.getElementById("recDownloadLink");
+          const modalDl = document.getElementById("modalDownloadBtn");
+          const videoEl = document.getElementById("recordedVideoPlayer");
+
+          topDl.href = latestVideoUrl;
+          topDl.download = fileName;
+          topDl.textContent = `⬇️ بارگیری (${ext.toUpperCase()})`;
+          topDl.style.display = "inline-flex";
+
+          modalDl.href = latestVideoUrl;
+          modalDl.download = fileName;
+          modalDl.textContent = `⬇️ بارگیری فایل (${ext.toUpperCase()})`;
+
+          videoEl.muted = false;
+          videoEl.volume = 1;
+          videoEl.src = latestVideoUrl;
+          document.getElementById("recPreviewModal").classList.add("open");
+        };
+
+        recorder.start(500);
+        const modeLabel = mode === "audio" ? "فقط صدا" : (hasAudio ? "تخته + صدای معلم" : "فقط تصویر تخته");
+        status.textContent = isOneMinTest ? `آزمون ۱ دقیقه‌ای (${modeLabel})` : `در حال ضبط (${modeLabel})`;
+        pauseBtn.disabled = false;
+        stopBtn.disabled = false;
+
+        if (isOneMinTest) {
+          recAutoStopTimer = setTimeout(() => {
+            stopRecordingTop();
+          }, 60000);
+        }
+
+        recElapsedTimer = setInterval(() => {
+          if (recorder && recorder.state === "recording") {
+            recSeconds++;
+            timerTxt.textContent = formatRecTime(recSeconds);
+          }
+        }, 1000);
+      } catch {
+        status.textContent = "خطا در شروع ضبط در این مرورگر.";
+      }
+    }
+
+    function togglePauseRecording() {
+      if (!recorder) return;
+      const status = document.getElementById("recStatusText");
+      const pauseBtn = document.getElementById("recPauseBtn");
+      const dot = document.getElementById("recDot");
+
+      if (recorder.state === "recording") {
+        recorder.pause();
+        status.textContent = "مکث (متوقف‌شده)";
+        pauseBtn.textContent = "▶ ادامه";
+        dot.classList.add("paused");
+      } else if (recorder.state === "paused") {
+        recorder.resume();
+        status.textContent = "در حال ضبط";
+        pauseBtn.textContent = "⏸ مکث";
+        dot.classList.remove("paused");
+      }
+    }
+
+    function stopRecordingTop() {
+      clearInterval(recCountdownTimer);
+      clearInterval(recElapsedTimer);
+      clearInterval(recDrawLoop);
+      clearTimeout(recAutoStopTimer);
+      const status = document.getElementById("recStatusText");
+      const pauseBtn = document.getElementById("recPauseBtn");
+      const stopBtn = document.getElementById("recStopBtn");
+      const dot = document.getElementById("recDot");
+
+      if (recorder && recorder.state !== "inactive") {
+        recorder.stop();
+      }
+      dot.classList.remove("paused");
+      status.textContent = "ضبط پایان یافت -- آماده پیش‌نمایش و بارگیری";
+      pauseBtn.disabled = true;
+      stopBtn.disabled = true;
+      pauseBtn.textContent = "⏸ مکث";
+    }
+
+    function closeRecBar() {
+      stopRecordingTop();
+      document.getElementById("recBar").classList.remove("open");
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    openCategory("draw", document.querySelector('.cat-btn[data-cat="draw"]'));
+  </script>
+</body>
+</html>
